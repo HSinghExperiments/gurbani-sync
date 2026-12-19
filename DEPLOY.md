@@ -66,7 +66,7 @@ python3 -m http.server 8765
 | Service | Used for | Key needed? |
 |---|---|---|
 | BaniDB (`api.banidb.com`, Khalis Foundation) | Gurbani text, transliteration, translations, ang, author, raag | **No.** Public API. Keep the "Powered by BaniDB" credit. |
-| Browser speech recognition (Web Speech API) | Listening | **No.** Chrome and Edge send audio to Google; Apple devices use Apple's recognizer. |
+| Browser speech recognition (Web Speech API) | Listening | **No.** Chrome and Edge send audio to their makers' online services; Apple devices use Apple's recognizer. |
 | Google Fonts | Gurmukhi fonts | **No** |
 | GitHub Pages | Hosting | **No.** Just your GitHub account. |
 
@@ -85,59 +85,6 @@ secret, and call the proxy from the page.
 
 ## Improving speech-to-text
 
-### Today
-
-`app.js` uses the browser's built-in recognizer (`SpeechRecognition`): Punjabi (`pa-IN`) on
-Chrome and Edge, and Hindi converted to Gurmukhi on Apple devices. Its results go through
-`gurbani.js`, which fuzzily matches the words heard against Gurbani lines. That recognizer is a
-general Punjabi model. It wasn't trained on Gurbani's vocabulary (Sant Bhasha), struggles with
-kirtan (music, held notes, repeated lines), and on iPhone has no Punjabi at all.
-
-### Use the Gurbani-trained model: `karansea/indicconformer-stt-pa-ctc-shabad-preview`
-
-What it is (from its model card): a CTC-only fine-tune of AI4Bharat's IndicConformer Punjabi
-model, trained in April 2026 for live Gurbani captioning. MIT license, not gated.
-
-- Files: `model.int8.onnx` (184 MB, quantized: use this one), `model.onnx` (480 MB),
-  `tokenizer.model` (SentencePiece), `edge-vocab.json`.
-- Input `audio`: float32 `[1, T]`, **16 kHz mono**, plus `audio_len` int64 `[1]`.
-- Output `log_probs`: `[1, T', 257]` (256 Gurmukhi pieces, with the CTC blank at index 256),
-  plus `out_len`.
-- The author says raw transcripts **should not be shown to users**. They must be snapped to real
-  Gurbani first, and this app's matcher in `gurbani.js` already does that.
-
-How to plug it into this app:
-
-1. **Capture audio** with `getUserMedia` and an `AudioWorklet`. Downsample to 16 kHz mono
-   float32 and keep a rolling buffer.
-2. **Run the model** every ~1–2 s on the last ~5–8 s of audio. Two ways:
-   - *In the browser*, with `onnxruntime-web` (WebGPU, or WASM as a fallback). It costs nothing
-     to run, keeps audio private, works offline after the first load, and works on iPhone. But
-     it's a 184 MB download (load it straight from
-     `https://huggingface.co/karansea/indicconformer-stt-pa-ctc-shabad-preview/resolve/main/model.int8.onnx`
-     and keep it in the Cache Storage API). Don't commit it to the repo: GitHub rejects files
-     over 100 MB. Slower phones may not keep up.
-   - *On a server*: a small Python service (FastAPI + `onnxruntime` CPU, as in the model card's
-     example) behind a WebSocket. The browser streams 16 kHz PCM to it and gets text back. Any
-     phone works, but you pay for and run a server.
-3. **Decode.** Greedy CTC decoding (the model card's example: take the argmax per frame, collapse
-   repeats, drop blanks, then use SentencePiece to decode) is the starting point. It's more
-   accurate to *constrain decoding to Gurbani*: beam search with a language model built from the
-   Gurbani corpus (e.g. `pyctcdecode` + KenLM trained on BaniDB's text), or score the
-   candidate lines directly against the CTC output.
-4. **Feed the text into the existing pipeline.** Call the same code `onSpeech` in `app.js`
-   calls today. `gurbani.js` (first-letter search, `followLine`, `followRunning`) needs no change.
-   Keep the Web Speech recognizer as a fallback for devices that can't run the model.
-5. **Measure it.** Score changes with
-   https://github.com/karanbirsingh/live-gurbani-captioning-benchmark-v1 (kirtan recordings with
-   line-level ground truth in BaniDB shabad and line IDs). The author's prototype is at
-   https://bani.karanbirsingh.com.
-
-### Smaller wins with the current recognizer
-
-- Ask for `maxAlternatives = 3–5` and match every alternative, not just the top one. The recognizer's
-  second guess is often the right Gurbani word.
-- Once a shabad is open, search its lines first (the app already does this for paaths) and
-  require less evidence to move forward one line than to jump.
-- Microphone placement matters more than anything: near the speaker or a line-out from the
-  Gurdwara sound desk beats a phone in the sangat.
+See **Future enhancements** in [README.md](README.md#future-enhancements): the Gurbani-trained
+`karansea/indicconformer-stt-pa-ctc-shabad-preview` model, decoding limited to Gurbani, the
+captioning benchmark, and quick wins with the current recogniser, each with steps.
