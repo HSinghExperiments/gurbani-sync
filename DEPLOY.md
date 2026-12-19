@@ -28,12 +28,12 @@ host is **GitHub Pages**, which is free for public repositories.
 
 ## 2. Get the code onto your `main` branch
 
-The changes are on `claude/practical-dijkstra-rhwjs6`. Merge them into your fork's `main`:
+The changes are on `dev`. Merge them into your fork's `main`:
 
 ```bash
 git fetch origin
 git checkout main
-git merge origin/claude/practical-dijkstra-rhwjs6
+git merge origin/dev
 git push origin main
 ```
 
