@@ -1,0 +1,46 @@
+/* The Ang reader (ang.html). Colours and fonts come from style.css. */
+
+.ang-page { max-width: 860px; margin: 0 auto; padding: 20px 16px 80px; }
+
+.ang-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.ang-field { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.ang-field input {
+  width: 6.5em; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); text-align: center; font-size: 17px;
+}
+.ang-of { color: var(--muted); font-weight: 400; }
+
+.ang-options {
+  display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin: 14px 0 6px; color: var(--text-2); font-size: 14px;
+}
+.ang-options .check { display: flex; align-items: center; gap: 6px; }
+.ang-select { display: flex; align-items: center; gap: 6px; }
+
+.ang-title { margin: 22px 0 4px; text-align: center; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+.ang-shabad { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 14px; }
+.ang-shabad:first-child { border-top: 0; }
+.ang-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; color: var(--muted); font-size: 13px; }
+.ang-meta strong { color: var(--accent-strong); font-weight: 600; }
+.ang-cont { font-style: italic; }
+
+.ang-line { padding: 14px 8px; text-align: center; border-radius: 12px; }
+.ang-line .gm { font-family: var(--gurbani); font-size: var(--gm-size); font-weight: 500; line-height: 1.65; }
+.ang-line .tl { margin-top: 4px; color: var(--muted); font-style: italic; font-size: 15px; }
+.ang-line .en { margin: 4px auto 0; max-width: 640px; color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.ang-line .tl:empty, .ang-line .en:empty { display: none; }
+body:not(.show-tl) .ang-line .tl,
+body:not(.show-en) .ang-line .en { display: none; }
+
+.ang-credit { margin-top: 48px; text-align: center; color: var(--muted); font-size: 13px; }
+.ang-credit a { color: inherit; }
+
+@media (max-width: 560px) {
+  .ang-options { gap: 8px 14px; }
+  .ang-of { display: none; }
+  .ang-bar { gap: 6px; }
+  .ang-field input { width: 4.5em; }
+  .ang-bar .ghost-btn, .ang-bar .primary-btn { padding: 9px 13px; }
+  .ang-line .gm { font-size: 21px; }
+}
