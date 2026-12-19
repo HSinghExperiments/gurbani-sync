@@ -108,6 +108,9 @@ select {
 .primary-btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--text-2); }
 .ghost-btn:hover { background: var(--surface); border-color: var(--muted); }
+a.primary-btn, a.ghost-btn { text-decoration: none; }
+.ang-link { white-space: nowrap; }
+.narrow-only { display: none; }
 
 /* ---------- top bar ---------- */
 
@@ -129,7 +132,7 @@ select {
 }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .brand-mark { font-family: var(--gurbani); font-size: 26px; line-height: 1; color: var(--accent); }
-.brand-name { font-weight: 600; letter-spacing: -0.01em; }
+.brand-name { font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 
 /* Display menu */
 .menu { position: relative; }
@@ -637,6 +640,9 @@ body:not(.compact) .status.is-listening { display: none; }
 
 @media (max-width: 640px) {
   .brand-name { font-size: 15px; }
+  .topbar-actions > a.ghost-btn { padding: 8px 11px; font-size: 14px; }
+  .wide-only { display: none; }
+  .narrow-only { display: inline; }
   .menu summary span { display: none; }
   .menu summary { padding: 8px; }
   .hero-sub { font-size: 15px; margin-bottom: 22px; }

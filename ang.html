@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sri Guru Granth Sahib Ji, by Ang · Gurbani Sync</title>
+  <script>try { const t = localStorage.getItem('paath:theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* storage blocked */ }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gurmukhi:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="ang.css?v=1">
+</head>
+<body class="show-tl show-en">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Gurbani Sync home">
+      <span class="brand-mark">ੴ</span>
+      <span class="brand-name">Gurbani Sync</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-btn" href="./">Listen</a>
+    </div>
+  </header>
+
+  <main class="ang-page">
+    <form id="angForm" class="ang-bar" autocomplete="off">
+      <button type="button" id="prevBtn" class="ghost-btn" aria-label="Previous ang">←</button>
+      <label class="ang-field">
+        <span>Ang</span>
+        <input id="angInput" type="number" inputmode="numeric" min="1" max="1430" value="1" aria-label="Ang number (1 to 1430)">
+        <span class="ang-of">of 1430</span>
+      </label>
+      <button type="submit" class="primary-btn">Go</button>
+      <button type="button" id="nextBtn" class="ghost-btn" aria-label="Next ang">→</button>
+    </form>
+
+    <div class="ang-options">
+      <label class="check"><input type="checkbox" id="optTl" checked> Transliteration</label>
+      <label class="check"><input type="checkbox" id="optEn" checked> English</label>
+      <label class="ang-select">Translation
+        <select id="optTr" aria-label="English translation">
+          <option value="bdb">BaniDB</option>
+          <option value="ssk">Sant Singh Khalsa</option>
+          <option value="ms">Manmohan Singh</option>
+        </select>
+      </label>
+    </div>
+
+    <h1 id="angTitle" class="ang-title"></h1>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="angLines" class="ang-lines"></div>
+
+    <p class="ang-credit">Text, transliteration and translations from
+      <a href="https://www.banidb.com/" target="_blank" rel="noopener">BaniDB</a> (Khalis Foundation).</p>
+  </main>
+
+  <script src="ang.js?v=1"></script>
+</body>
+</html>

@@ -21,6 +21,18 @@ Listening uses the browser's speech recognition:
   Hindi keyboard added, which is what turns on Hindi dictation (Settings → General → Keyboard).
 - Other browsers (Firefox) are told to switch.
 
+## Read by Ang
+
+`ang.html` shows Sri Guru Granth Sahib Ji one ang (page) at a time, 1 to 1430. Each shabad is
+headed with its **author** and raag, and every line shows the **Gurmukhi**, the **English
+transliteration** and the **English translation** (BaniDB, Sant Singh Khalsa or Manmohan Singh).
+Go to an ang with the box, the arrows, the `←` `→` keys, or a link like `ang.html#14`.
+
+## Deploying your own copy
+
+See [DEPLOY.md](DEPLOY.md): GitHub Pages, which API keys you need (none as it stands), and how to
+improve speech recognition with a Gurbani-trained model.
+
 ## Listening
 
 1. Press **Tap to listen** and hold the phone near the sound. The words it hears appear under the
@@ -77,5 +89,6 @@ then add them to `NITNEM_BANIYAN` in `banis.js`.
 - `present.js`: the slideshow
 - `gurbani.js`: matching heard Gurmukhi against Gurbani lines, and following a reading
 - `banis.js`: loading banis
+- `ang.html`, `ang.js`, `ang.css`: reading Sri Guru Granth Sahib Ji by ang
 - `style.css`
 - `assets/banidb-logo.png`: BaniDB's logo, for the credit
